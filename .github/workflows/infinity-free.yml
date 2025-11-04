@@ -1,29 +1,23 @@
-name: Deploy to PCTV Web
-
-# Triggers workflow manually or on push to main branch
+name: Deploy PCTV Backend to InfinityFree
 on:
-  workflow_dispatch:   # manual trigger
+  workflow_dispatch:
   push:
     branches:
       - main
 
 jobs:
   deploy:
-    name: Deploy PCTV Backend to InfinityFree
     runs-on: ubuntu-latest
-
     steps:
-      # Step 1: Checkout your repo
       - name: Get latest code
         uses: actions/checkout@v4
 
-      # Step 2: Sync files via FTP
       - name: Sync files via FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
-          server: ${{ secrets.INF_FTP_SERVER }}        # FTP server, e.g., ftpupload.net
-          username: ${{ secrets.INF_FTP_USERNAME }}    # FTP username from InfinityFree
-          password: ${{ secrets.INF_FTP_PASSWORD }}    # FTP password from InfinityFree
-          server-dir: /htdocs/        # Your target folder
-          timeout: 86400000                             # 24 hours in milliseconds
+          server: ftpupload.net   # Your InfinityFree FTP host
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          server-dir: /psctv-web.rf.gd/htdocs/   # Path on InfinityFree
+          timeout: 86400000
           log-level: standard
